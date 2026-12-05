@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawHaven | A Home for Every Paw</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#315b4c;--deep:#203e34;--mint:#e8f0e9;--cream:#fbf8f1;--coral:#e58b70;--ink:#25332d;--muted:#718078;--white:#fff;--shadow:0 14px 35px #243d3012}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;background:#fbf8f1ed;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px);border-bottom:1px solid #e9e5dc}
+.logo{font-family:'Playfair Display',serif;font-size:27px;color:var(--green);font-weight:700}.logo span{color:var(--coral)}nav a{color:var(--ink);text-decoration:none;margin-left:25px;font-size:14px;font-weight:600}nav a:hover{color:var(--coral)}
+.hero{padding:72px 7% 65px;display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center;background:linear-gradient(120deg,#f6f1e7,#e9f0e8)}
+.eyebrow{color:var(--coral);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:12px}.hero h1{font:700 clamp(42px,5vw,66px)/1.08 'Playfair Display',serif;color:var(--deep);margin:15px 0}.hero p{color:#65746b;max-width:490px;margin-bottom:25px}.btn{border:0;background:var(--green);color:white;padding:13px 22px;border-radius:30px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}.btn:hover{background:var(--deep);transform:translateY(-1px)}.hero img{width:100%;height:365px;object-fit:cover;border-radius:48% 48% 18px 18px;box-shadow:var(--shadow)}
+.stats{display:flex;gap:35px;margin-top:28px}.stats strong{display:block;color:var(--green);font-size:22px}.stats small{color:var(--muted)}
+section{padding:68px 7%}.section-head{text-align:center;margin:0 auto 32px;max-width:650px}.section-head h2{font:700 38px 'Playfair Display',serif;color:var(--deep);margin:8px 0}.section-head p{color:var(--muted)}
+.filters{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:25px 0 30px}.filters input,.filters select{padding:12px 15px;border:1px solid #dce4dc;border-radius:25px;background:white;font:inherit;min-width:190px;outline-color:var(--green)}
+.pet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.pet-card{background:white;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:.2s;border:2px solid transparent}.pet-card:hover{transform:translateY(-5px)}.pet-card.selected{border-color:var(--coral)}.pet-card img{width:100%;height:220px;object-fit:cover}.pet-info{padding:18px}.pet-info h3{font:700 23px 'Playfair Display',serif;color:var(--deep)}.pet-info p{color:var(--muted);font-size:13px;margin:4px 0 14px}.pet-tags{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 15px}.tag{background:var(--mint);color:var(--green);padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700}.pet-info button{width:100%}
+#petVideoSection{background:#edf3ec}.video-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:35px;align-items:center}.video-copy h2{font:700 36px 'Playfair Display',serif;color:var(--deep);margin:10px 0}.video-copy p{color:var(--muted);margin-bottom:14px}.video-box{background:#1d2b25;padding:12px;border-radius:20px;box-shadow:var(--shadow)}video{width:100%;max-height:360px;background:#101713;border-radius:13px;display:block}.video-placeholder{height:270px;display:grid;place-items:center;text-align:center;color:#dce8df;padding:20px}.video-placeholder .paw{font-size:48px}.video-note{font-size:12px;color:#d0ddd4;margin-top:9px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{background:white;padding:25px;border-radius:18px;box-shadow:var(--shadow)}.step b{font-size:28px;color:var(--coral)}.step h3{font:700 21px 'Playfair Display',serif;color:var(--deep);margin:8px 0}
+.adopt{background:var(--deep);color:white}.adopt .section-head h2{color:white}.adopt .section-head p{color:#d3ded7}.form{max-width:700px;margin:auto;background:white;color:var(--ink);padding:28px;border-radius:20px;display:grid;grid-template-columns:1fr 1fr;gap:15px}.form label{font-size:13px;font-weight:700}.form input,.form select,.form textarea{width:100%;padding:12px;border:1px solid #dce4dc;border-radius:9px;margin-top:6px;font:inherit}.form .full{grid-column:1/-1}.form button{grid-column:1/-1}.message{grid-column:1/-1;text-align:center;font-weight:700;color:var(--green)}
+footer{text-align:center;padding:28px;color:var(--muted);font-size:13px}
+@media(max-width:800px){.hero,.video-layout{grid-template-columns:1fr}.hero img{height:280px}.pet-grid{grid-template-columns:repeat(2,1fr)}nav a{margin-left:10px}.steps{grid-template-columns:1fr}}
+@media(max-width:540px){header{padding:16px 5%;align-items:flex-start;gap:8px;flex-direction:column}nav a{margin:0 13px 0 0}.hero,section{padding:48px 5%}.pet-grid{grid-template-columns:1fr}.form{grid-template-columns:1fr;padding:20px}.form .full{grid-column:auto}.stats{gap:20px}}
+</style>
+</head>
+<body>
+<header><div class="logo">Paw<span>Haven</span> 🐾</div><nav><a href="#pets">Meet the pets</a><a href="#petVideoSection">Pet videos</a><a href="#process">How it works</a><a href="#adopt">Adopt</a></nav></header>
+<main>
+<div class="hero">
+ <div><div class="eyebrow">Find your forever friend</div><h1>A little love.<br>A lifetime of joy.</h1><p>Every paw deserves a safe place and every pet deserves a family. Meet our lovely companions and find the one who feels like home.</p><a class="btn" href="#pets">Meet the pets →</a><div class="stats"><div><strong>6</strong><small>Lovely pets</small></div><div><strong>1</strong><small>Big family to find</small></div><div><strong>∞</strong><small>Love to share</small></div></div></div>
+ <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1000&q=85" alt="Happy dog looking at the camera">
+</div>
+<section id="pets"><div class="section-head"><div class="eyebrow">Meet your match</div><h2>Our adorable companions</h2><p>Explore their profiles, choose a pet, and watch their personal video below.</p></div>
+ <div class="filters"><input id="search" type="search" placeholder="Search by pet name..." aria-label="Search pets"><select id="typeFilter"><option value="all">All pet types</option><option value="Dog">Dogs</option><option value="Cat">Cats</option></select><select id="ageFilter"><option value="all">All ages</option><option value="young">Under 1 year</option><option value="adult">1–5 years</option><option value="senior">Over 5 years</option></select></div>
+ <div class="pet-grid" id="petGrid"></div>
+</section>
+<section id="petVideoSection"><div class="video-layout"><div class="video-copy"><div class="eyebrow">Get to know them</div><h2 id="videoTitle">Choose a pet to meet them!</h2><p id="videoDescription">Select “Meet” on any pet card. Their video will appear here, so you can see their personality before sending an adoption request.</p><p>Choose any pet card and its sample video will load automatically below. Videos are demo footage, not recordings of the individual profile pets.</p></div>
+ <div class="video-box"><div id="videoPlaceholder" class="video-placeholder"><div><div class="paw">🐾</div><h3>Your pet video will appear here</h3><p>Choose a pet card to get started.</p></div></div><video id="petVideo" controls playsinline muted autoplay preload="metadata" hidden></video><div class="video-note" id="videoNote">Choose a pet card to load its sample video.</div></div></div></section>
+<section id="process"><div class="section-head"><div class="eyebrow">Simple and thoughtful</div><h2>How adoption works</h2><p>A few simple steps to help a pet find a loving home.</p></div><div class="steps"><div class="step"><b>01</b><h3>Meet your match</h3><p>Browse profiles and learn about each pet’s age, nature and needs.</p></div><div class="step"><b>02</b><h3>Send a request</h3><p>Fill in the adoption form with your contact details and care plan.</p></div><div class="step"><b>03</b><h3>Welcome home</h3><p>Our adoption team can connect with you to discuss the next steps.</p></div></div></section>
+<section class="adopt" id="adopt"><div class="section-head"><div class="eyebrow">Take the first step</div><h2>Start an adoption request</h2><p>Tell us a little about yourself and the pet you would love to welcome home.</p></div>
+<form class="form" id="adoptionForm"><div><label for="fullName">Your name</label><input id="fullName" required placeholder="Enter your name"></div><div><label for="email">Email address</label><input id="email" type="email" required placeholder="you@example.com"></div><div><label for="phone">Phone number</label><input id="phone" inputmode="numeric" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"></div><div><label for="chosenPet">Pet you're interested in</label><select id="chosenPet" required><option value="">Choose a pet</option></select></div><div><label for="homeType">Your home</label><select id="homeType" required><option value="">Select home type</option><option>Apartment</option><option>Independent house</option><option>Other</option></select></div><div><label for="carePlan">Care plan</label><input id="carePlan" required placeholder="How will you care for them?"></div><button class="btn" type="submit">Submit adoption interest</button><div class="message" id="formMessage" role="status"></div></form>
+</section>
+</main><footer>Made with care at PawHaven 🐾 · Sample videos: Wikimedia Commons contributors (CC BY / CC BY-SA). See the video credits in the project source.</footer>
+<script>
+const pets=[
+ {name:"Cleo",type:"Cat",age:1,breed:"Persian mix",sex:"Female",traits:"Gentle · Curious · Cuddly",image:"https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=800&q=85",description:"Cleo is a gentle, curious companion who enjoys calm spaces and soft attention.",video:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Cat%20Plays.webm"},
+ {name:"Milo",type:"Dog",age:2,breed:"Golden Retriever",sex:"Male",traits:"Playful · Friendly · Loyal",image:"https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=85",description:"Milo is a cheerful friend who loves playtime, walks and meeting new people.",video:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Puppy%20playing.webm"},
+ {name:"Luna",type:"Cat",age:3,breed:"Domestic Shorthair",sex:"Female",traits:"Calm · Sweet · Independent",image:"https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&fit=crop&w=800&q=85",description:"Luna is a relaxed cat who enjoys sunny corners and a little company.",video:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Cat%20Play.webm"},
+ {name:"Rocky",type:"Dog",age:5,breed:"Indie",sex:"Male",traits:"Brave · Loving · Active",image:"https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=85",description:"Rocky is an energetic, affectionate dog who would enjoy an active family.",video:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Dog%20seen%20from%20a%20GoPro.webm"},
+ {name:"Bella",type:"Dog",age:0.7,breed:"Beagle mix",sex:"Female",traits:"Bubbly · Curious · Social",image:"https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=85",description:"Bella is a young pup full of curiosity and ready to learn with her new family.",video:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Puppy%20playing.webm"},
+ {name:"Oreo",type:"Cat",age:7,breed:"Tuxedo",sex:"Male",traits:"Quiet · Affectionate · Easygoing",image:"https://images.unsplash.com/photo-1495360010541-f48722b34f7d?auto=format&fit=crop&w=800&q=85",description:"Oreo is a mature, easygoing cat who appreciates a peaceful and loving home.",video:"https://commons.wikimedia.org/wiki/Special:Redirect/file/Cat%20Plays.webm"}
+];
+const grid=document.getElementById('petGrid'), typeFilter=document.getElementById('typeFilter'),ageFilter=document.getElementById('ageFilter'),search=document.getElementById('search');
+let selectedPet=null;
+function renderPets(){
+ const q=search.value.toLowerCase(),type=typeFilter.value,age=ageFilter.value;
+ const visible=pets.filter(p=>(p.name.toLowerCase().includes(q)||p.breed.toLowerCase().includes(q))&&(type==='all'||p.type===type)&&(age==='all'||(age==='young'&&p.age<1)||(age==='adult'&&p.age>=1&&p.age<=5)||(age==='senior'&&p.age>5)));
+ grid.innerHTML=visible.length?visible.map(p=>`<article class="pet-card ${selectedPet===p.name?'selected':''}"><img src="${p.image}" alt="${p.name}, ${p.breed}" onerror="this.src='https://placehold.co/600x400/e8f0e9/315b4c?text=${p.name}'"><div class="pet-info"><h3>${p.name}</h3><p>${p.breed} · ${p.sex}</p><div class="pet-tags"><span class="tag">${p.type}</span><span class="tag">${p.age<1?Math.round(p.age*12)+' months':p.age+' years'}</span></div><p>${p.traits}</p><button class="btn" onclick="selectPet('${p.name}')">Meet ${p.name} →</button></div></article>`).join(''):'<p>No pets match those filters. Try another search.</p>';
+}
+function selectPet(name){
+ selectedPet=name;const pet=pets.find(p=>p.name===name);
+ document.getElementById('videoTitle').textContent=`Meet ${pet.name}!`;
+ document.getElementById('videoDescription').textContent=pet.description;
+ document.getElementById('chosenPet').value=pet.name;
+ const video=document.getElementById('petVideo'),placeholder=document.getElementById('videoPlaceholder'),note=document.getElementById('videoNote');
+ video.pause();video.hidden=false;placeholder.hidden=true;
+ video.src=pet.video;video.load();video.muted=true;
+ const playAttempt=video.play();if(playAttempt&&typeof playAttempt.catch==='function'){playAttempt.catch(()=>{note.textContent=`${name}'s sample video is ready. Press play to watch.`})}
+ note.textContent=`Playing sample footage for ${name}. Sound is muted initially; use the video controls to turn it on.`;
+ renderPets();document.getElementById('petVideoSection').scrollIntoView({behavior:'smooth'});
+}
+typeFilter.addEventListener('change',renderPets);ageFilter.addEventListener('change',renderPets);search.addEventListener('input',renderPets);
+document.getElementById('adoptionForm').addEventListener('submit',e=>{e.preventDefault();const phone=document.getElementById('phone').value;if(!/^[0-9]{10}$/.test(phone)){document.getElementById('formMessage').textContent='Please enter a valid 10-digit phone number.';return}document.getElementById('formMessage').textContent=`Thank you! Your interest in adopting ${document.getElementById('chosenPet').value} has been recorded for this demo.`;e.target.reset();});
+pets.forEach(p=>{const option=document.createElement('option');option.value=p.name;option.textContent=p.name;document.getElementById('chosenPet').appendChild(option)});
+renderPets();
+</script>
+</body></html>
